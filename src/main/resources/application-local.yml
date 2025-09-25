@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: payment-orchestrator
+  datasource:
+    url: jdbc:postgresql://localhost:5432/paymentdb
+    driver-class-name: org.postgresql.Driver
+    username: app_user
+    password: pa55P0rt
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update   # options: validate | update | create | create-drop
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+
+# Temporal Configuration
+temporal:
+  service:
+    url: 127.0.0.1:7233
+  namespace: default
+
+# Payment Configuration
+payment:
+  providers:
+    stripe:
+      api-key: sk_test_...
+      webhook-secret: whsec_...
+    paypal:
+      client-id: your_paypal_client_id
+      client-secret: your_paypal_client_secret
+      mode: sandbox
+
+# Logging Configuration
+logging:
+  level:
+    com.paymentorchestrator: DEBUG
+    io.temporal: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /payment-orchestrator
