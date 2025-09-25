@@ -44,9 +44,9 @@ public class PayPalPaymentService implements PaymentProviderService.PaymentServi
     public PaymentResponse capturePayment(String paymentId, PaymentRequest request) throws PaymentException {
         log.info("Processing PayPal capture for: {}", paymentId);
 
-        simulateNetworkDelay(800, 2500);
+        simulateNetworkDelay(600, 1000);
 
-        if (random.nextDouble() < 0.07) { // 7% failure rate
+        if (random.nextDouble() < 0.7) { // 70% failure rate
             throw new PaymentException("PayPal capture failed", paymentId, "PAYPAL_CAPTURE_FAILED");
         }
 

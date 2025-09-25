@@ -26,7 +26,7 @@ public class PaymentController {
 
     @PostMapping
     public ResponseEntity<PaymentResponse> processPayment(@Valid @RequestBody PaymentRequest request) {
-        log.info("Received payment request: {}", request.getPaymentId());
+        log.info("Payment request: {} request start", request.getPaymentId());
 
         try {
             PaymentResponse response = orchestratorService.processPayment(request);
@@ -40,7 +40,7 @@ public class PaymentController {
 
     @GetMapping("/{paymentId}/status")
     public ResponseEntity<PaymentStatus> getPaymentStatus(@PathVariable String paymentId) {
-        log.info("Getting payment status: {}", paymentId);
+        log.info("Get payment status: {} request start", paymentId);
 
         try {
             PaymentStatus status = orchestratorService.getPaymentStatus(paymentId);
@@ -54,7 +54,7 @@ public class PaymentController {
 
     @PostMapping("/{paymentId}/cancel")
     public ResponseEntity<Void> cancelPayment(@PathVariable String paymentId) {
-        log.info("Cancelling payment: {}", paymentId);
+        log.info("Cancel payment: {} request start", paymentId);
 
         try {
             orchestratorService.cancelPayment(paymentId);
@@ -68,7 +68,7 @@ public class PaymentController {
 
     @PostMapping("/{paymentId}/refund")
     public ResponseEntity<Void> refundPayment(@PathVariable String paymentId) {
-        log.info("Refunding payment: {}", paymentId);
+        log.info("Refund payment: {} request start", paymentId);
 
         try {
             orchestratorService.refundPayment(paymentId);
