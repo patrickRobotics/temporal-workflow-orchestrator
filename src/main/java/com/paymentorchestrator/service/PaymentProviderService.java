@@ -15,7 +15,8 @@ public class PaymentProviderService {
 
     @Autowired
     public PaymentProviderService(
-            StripePaymentService stripeService, PayPalPaymentService paypalService) {
+            StripePaymentService stripeService, PayPalPaymentService paypalService
+    ) {
         this.paymentServices = Map.of(
                 PaymentProvider.STRIPE, stripeService,
                 PaymentProvider.PAYPAL, paypalService
